@@ -1,0 +1,6 @@
+{
+  "name": "تقویم هوشمند",
+  "description": "برنامه‌ریزی هوشمند شمسی با ثبت زبان طبیعی، تشخیص تداخل زمانی، یافتن زمان آزاد و خروجی جدولی.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-cat-work: #2563EB;
+  --color-cat-study: #7C3AED;
+  --color-cat-personal: #059669;
+  --color-cat-health: #EA580C;
+  --color-cat-urgent: #DC2626;
+
+  --color-light-primary: #0E6BA8;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #E8F1FF;
+  --color-light-on-primary-container: #001D33;
+  --color-light-background: #F8F9FB;
+  --color-light-on-background: #1A1D21;
+  --color-light-surface: #FFFFFF;
+  --color-light-on-surface: #1A1D21;
+  --color-light-surface-variant: #EEF1F5;
+  --color-light-on-surface-variant: #5E6772;
+  --color-light-outline: #E4E8EE;
+  --color-light-error: #D9383A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FEF2F2;
+  --color-light-on-error-container: #93000A;
+  --color-light-success: #1F8A5B;
+  --color-light-on-success: #FFFFFF;
+  --color-light-success-container: #ECFDF5;
+  --color-light-on-success-container: #065F46;
+
+  --color-dark-primary: #64B5F6;
+  --color-dark-on-primary: #003354;
+  --color-dark-primary-container: #004A78;
+  --color-dark-on-primary-container: #CFE5FF;
+  --color-dark-background: #0F1419;
+  --color-dark-on-background: #F0F2F5;
+  --color-dark-surface: #1A2129;
+  --color-dark-on-surface: #F0F2F5;
+  --color-dark-surface-variant: #252E38;
+  --color-dark-on-surface-variant: #9AA5B1;
+  --color-dark-outline: #2A3139;
+  --color-dark-error: #FF6B6B;
+  --color-dark-on-error: #410002;
+  --color-dark-error-container: #2D1B1B;
+  --color-dark-on-error-container: #FFB4AB;
+  --color-dark-success: #4CD495;
+  --color-dark-on-success: #003822;
+  --color-dark-success-container: #0F291E;
+  --color-dark-on-success-container: #A7F3D0;
+}
+
+@layer base {
+  html {
+    font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+    font-feature-settings: "ss01";
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background antialiased;
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-light-outline dark:bg-dark-outline rounded-full;
+  }
+}
+
+.sheet-enter {
+  animation: sheetSlideUp 220ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+.fade-enter {
+  animation: fadeIn 180ms ease-out forwards;
+}
+
+@keyframes sheetSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-enter,
+  .fade-enter {
+    animation: none;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
